@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical &amp; Travel Expense Request</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ DEMO TOOLBAR (not part of the printable document) ============ -->
+  <div class="demo-toolbar no-print">
+    <label for="dataset-select"><strong>Demo data set:</strong></label>
+    <select id="dataset-select"></select>
+    <button id="print-btn" type="button">Print / Save as PDF</button>
+    <span class="demo-hint">Switch data sets to see the document rebuild itself &mdash; sections hide when empty, tables grow, and content reflows across pages.</span>
+  </div>
+
+  <!-- ============ RENDERED DOCUMENT GOES HERE ============ -->
+  <div id="document-root"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

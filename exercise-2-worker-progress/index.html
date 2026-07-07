@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worker Progress Report</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="demo-toolbar no-print">
+    <label for="dataset-select"><strong>Demo data set:</strong></label>
+    <select id="dataset-select"></select>
+    <button id="print-btn" type="button">Print / Save as PDF</button>
+    <span class="demo-hint">Switch data sets to see checkboxes tick, conditional fields appear/disappear, and the report reflow across pages.</span>
+  </div>
+
+  <div id="document-root"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

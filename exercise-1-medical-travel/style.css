@@ -1,0 +1,230 @@
+:root {
+  --page-width: 850px;
+  --page-padding: 48px;
+  --ink: #1a1a1a;
+  --muted: #444;
+  --accent-blue: #1a4fa0;
+  --line: #1a1a1a;
+  --header-red: #d0021b;
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #6b6f76;
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+
+/* ---------------- Demo toolbar (screen-only) ---------------- */
+.demo-toolbar {
+  max-width: var(--page-width);
+  margin: 0 auto 24px auto;
+  background: #fff;
+  border-radius: 8px;
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  font-size: 14px;
+}
+.demo-toolbar select, .demo-toolbar button {
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid #999;
+  background: #fff;
+  cursor: pointer;
+}
+.demo-toolbar button {
+  background: var(--accent-blue);
+  color: #fff;
+  border: none;
+}
+.demo-hint {
+  color: #666;
+  font-size: 12.5px;
+  flex-basis: 100%;
+}
+
+/* ---------------- Page ---------------- */
+.page {
+  width: var(--page-width);
+  min-height: 1100px;
+  margin: 0 auto 24px auto;
+  background: #fff;
+  padding: var(--page-padding);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-content {
+  flex: 1 0 auto;
+}
+
+/* ---------------- Header (page 1 only) ---------------- */
+.doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+.doc-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+.doc-header .brand-text {
+  font-family: var(--font-serif);
+  line-height: 1.05;
+}
+.doc-header .brand-text .brand-top {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--header-red);
+  letter-spacing: 0.5px;
+}
+.doc-header .brand-text .brand-bottom {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink);
+}
+.doc-header .org-address {
+  font-size: 11.5px;
+  line-height: 1.5;
+  flex: 0 0 auto;
+  color: var(--ink);
+}
+.doc-header .form-title-block {
+  text-align: right;
+  flex: 1 0 auto;
+}
+.doc-header .form-title {
+  font-family: var(--font-serif);
+  font-weight: bold;
+  font-size: 17px;
+  margin: 0 0 8px 0;
+}
+.doc-header .claim-box {
+  display: inline-block;
+  border: 2px solid var(--ink);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* ---------------- Body ---------------- */
+.intro-line {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  margin: 4px 0 18px 0;
+}
+.intro-line .worker-name { color: var(--accent-blue); }
+
+.section-block {
+  margin-bottom: 20px;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: bold;
+  font-size: 14.5px;
+  margin: 0 0 8px 0;
+}
+.section-note {
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin: 0 0 8px 0;
+  color: var(--muted);
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+table.data-table th, table.data-table td {
+  border: 1px solid var(--ink);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+table.data-table th {
+  font-weight: normal;
+  background: #fff;
+}
+table.data-table td {
+  color: var(--accent-blue);
+}
+
+.privacy-line {
+  border-top: 1px solid #999;
+  margin-top: 24px;
+  padding-top: 14px;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.privacy-line .check {
+  width: 15px; height: 15px;
+  border: 1.5px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex: none;
+}
+.privacy-line a { color: var(--accent-blue); }
+
+/* ---------------- Footer (every page) ---------------- */
+.doc-footer {
+  border-top: 1px solid #999;
+  margin-top: 24px;
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink);
+}
+.doc-footer .footer-right {
+  text-align: right;
+}
+.doc-footer .page-num {
+  display: block;
+  margin-top: 2px;
+}
+
+/* Hidden helper used only for off-screen height measurement */
+.measure-buffer {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  left: -9999px;
+  top: 0;
+}
+
+/* ---------------- Print ---------------- */
+@media print {
+  body { background: #fff; padding: 0; }
+  .no-print { display: none !important; }
+  .page {
+    box-shadow: none;
+    margin: 0;
+    width: auto;
+    min-height: 100vh;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+}
